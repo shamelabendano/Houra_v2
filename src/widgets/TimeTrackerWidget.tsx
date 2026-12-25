@@ -54,6 +54,7 @@ export default function TimeTrackerWidget({ widget }: WidgetProps) {
         <input
           value={running ? running.title : title}
           onChange={(e) => (running ? patch(running, { title: e.target.value }) : setTitle(e.target.value))}
+          onBlur={() => running && running.title !== running.title.trim() && patch(running, { title: running.title.trim() })}
           onKeyDown={(e) => e.key === "Enter" && !running && toggle()}
           placeholder="Enter your session's title here"
           aria-label="Session title"

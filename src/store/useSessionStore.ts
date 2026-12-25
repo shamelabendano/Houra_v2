@@ -12,7 +12,10 @@ interface SessionState {
   stopSession: () => void;
   /** Adds a finished session (manual by default); returns false if the times are invalid. */
   addSession: (input: SessionInput, source?: Session["source"]) => boolean;
-  /** Returns false if the times are invalid or it would create a second running session. */
+  /**
+   * Saves the title as given, since inline inputs call this on every keystroke.
+   * Returns false if the times are invalid or it would create a second running session.
+   */
   updateSession: (id: string, input: SessionInput) => boolean;
   deleteSession: (id: string) => void;
   /** Detach sessions from deleted tags so no time is lost. */
@@ -77,9 +80,7 @@ export const useSessionStore = create<SessionState>((set, get) => ({
     if (!existing || !validRange(input.startedAt, input.endedAt)) return false;
     if (input.endedAt === null && existing.endedAt !== null) return false; // can't re-open a finished session
     set({
-      sessions: persist(
-        get().sessions.map((s) => (s.id === id ? { ...s, ...input, title: input.title.trim() } : s)),
-      ),
+      sessions: persist(get().sessions.map((s) => (s.id === id ? { ...s, ...input } : s))),
     });
     return true;
   },

@@ -29,6 +29,7 @@ export default function SessionRow({ session, now, onTitle, onTag, onToggle, onE
       <input
         value={session.title}
         onChange={(e) => onTitle(e.target.value)}
+        onBlur={() => session.title !== session.title.trim() && onTitle(session.title.trim())}
         placeholder="Untitled session"
         aria-label="Session title"
         className="min-w-[10rem] flex-1 rounded-lg border border-line px-3 py-1.5 text-sm outline-none focus:border-accent"

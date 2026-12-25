@@ -59,7 +59,7 @@ export default function TagEditor({ tag, tags, initial, onSave, onClose }: Props
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Tag name"
-            className="flex-1 rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-accent"
+            className="min-w-0 flex-1 rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-accent"
           />
         </div>
 

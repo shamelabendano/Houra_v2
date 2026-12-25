@@ -16,7 +16,7 @@ export default function WidgetCard({ widgetId, title, children, className = "" }
       <button
         onClick={() => removeWidget(widgetId)}
         aria-label={`Remove ${title ?? "widget"}`}
-        className="absolute right-3 top-2 z-[1] text-lg leading-none text-accent opacity-0 transition-opacity focus:opacity-100 group-hover:opacity-100"
+        className="absolute right-3 top-2 z-[1] text-lg leading-none text-accent opacity-0 transition-opacity focus:opacity-100 group-hover:opacity-100 pointer-coarse:right-0 pointer-coarse:top-0 pointer-coarse:opacity-100"
       >
         ×
       </button>

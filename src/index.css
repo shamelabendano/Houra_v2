@@ -46,3 +46,18 @@ body {
     grid-column: span var(--cols) / span var(--cols);
   }
 }
+
+/* Fingers need bigger targets than a mouse pointer, so mouse layouts are left as they were. */
+@media (pointer: coarse) {
+  header button,
+  main button,
+  main select,
+  main input:not([type="checkbox"], [type="radio"]),
+  main label:has(> input[type="checkbox"], > input[type="radio"]) {
+    min-height: 44px;
+  }
+  header button,
+  main button {
+    min-width: 44px;
+  }
+}

@@ -40,7 +40,7 @@ export default function TagStatWidget({ widget }: WidgetProps) {
       <button
         onClick={() => removeWidget(widget.id)}
         aria-label={`Remove ${tag.name} card`}
-        className="absolute right-2 top-1 z-[1] text-lg leading-none opacity-0 transition-opacity focus:opacity-100 group-hover:opacity-100"
+        className="absolute right-2 top-1 z-[1] text-lg leading-none opacity-0 transition-opacity focus:opacity-100 group-hover:opacity-100 pointer-coarse:right-0 pointer-coarse:top-0 pointer-coarse:opacity-100"
       >
         ×
       </button>

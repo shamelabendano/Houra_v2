@@ -33,6 +33,7 @@ export default function TagPicker({ tagId, onChange, emptyColor, emptyIcon }: Pr
     <div ref={ref} className="relative">
       <button
         type="button"
+        className="flex items-center justify-center"
         aria-label="Choose tag"
         aria-haspopup="listbox"
         aria-expanded={open}

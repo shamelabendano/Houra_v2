@@ -27,7 +27,7 @@ export default function Calendar() {
     <div>
       <h1 className="text-4xl font-normal text-ink">Calendar</h1>
 
-      <div className="mt-4 flex items-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
         <button className={nav} aria-label="Previous month" onClick={() => setMonth(addMonths(month, -1))}>‹</button>
         <span className="min-w-36 text-center text-lg font-medium">{format(month, "MMMM yyyy")}</span>
         <button className={nav} aria-label="Next month" onClick={() => setMonth(addMonths(month, 1))}>›</button>

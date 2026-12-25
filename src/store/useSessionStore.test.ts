@@ -12,6 +12,12 @@ beforeAll(async () => {
   ({ useSessionStore } = await import("./useSessionStore"));
 });
 
+describe("a new user", () => {
+  it("starts with no sessions", () => {
+    expect(useSessionStore.getState().sessions).toEqual([]);
+  });
+});
+
 describe("updateSession", () => {
   it("keeps a trailing space, so titles can be typed one key at a time", () => {
     const s = useSessionStore.getState().startSession("", null);

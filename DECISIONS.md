@@ -10,3 +10,4 @@ One line per settled choice. Read before starting work; change a line only when 
 - 2026-11-08: First sign-in merges existing local data into the account.
 - 2026-11-08: Imports use CSV (Clockify export format); JSON is for Houra's own backup. PDF is not supported.
 - 2026-11-08: ESLint/CI are added only after the user confirms.
+- 2026-12-25: A new user starts with no sessions; made-up ones counted in totals and earnings.

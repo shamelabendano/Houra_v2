@@ -68,7 +68,7 @@ src/
     storage.ts            # load/save adapter (localStorage now, backend later)
     aggregate.ts          # durationSec, totalByTag, totalByDay, rangeForPreset, inRange, earnings, goalProgress
     format.ts             # formatDuration(sec) -> "00:39:38", formatTime, formatCurrency
-    seed.ts               # default tags + demo sessions (the ONLY place tag names appear)
+    seed.ts               # default tags + dashboard (the ONLY place tag names appear)
   store/
     useTagStore.ts       # tags CRUD
     useSessionStore.ts   # sessions CRUD, start/stop

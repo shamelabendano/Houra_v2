@@ -1,5 +1,4 @@
 import { create } from "zustand";
-import { seedSessions } from "../lib/seed";
 import { load, save, watch } from "../lib/storage";
 import type { Session } from "../types";
 
@@ -47,7 +46,7 @@ const stopAll = (sessions: Session[], at: string): Session[] =>
   sessions.map((s) => (s.endedAt === null ? { ...s, endedAt: at } : s));
 
 export const useSessionStore = create<SessionState>((set, get) => ({
-  sessions: normalize(load<Session[]>("sessions", seedSessions())),
+  sessions: normalize(load<Session[]>("sessions", [])),
 
   startSession: (title, tagId, source = "timer") => {
     const startedAt = new Date().toISOString();

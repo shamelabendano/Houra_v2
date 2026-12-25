@@ -1,5 +1,5 @@
 ﻿import { create } from "zustand";
-import { load, save } from "../lib/storage";
+import { load, save, watch } from "../lib/storage";
 import { seedTags } from "../lib/seed";
 import { useSessionStore } from "./useSessionStore";
 import type { Tag } from "../types";
@@ -61,3 +61,5 @@ export const useTagStore = create<TagState>((set, get) => ({
     set({ tags: persist(tags.filter((t) => !doomed.has(t.id))) });
   },
 }));
+
+watch<Tag[]>("tags", (tags) => useTagStore.setState({ tags }));

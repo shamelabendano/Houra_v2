@@ -25,7 +25,7 @@ export default function SessionEditor({ session, onSave, onClose }: Props) {
     e.preventDefault();
     if (!start || (!running && !end)) return setError("Start and end are required.");
     const ok = onSave({
-      title,
+      title: title.trim(),
       tagId,
       startedAt: fromInputValue(start),
       endedAt: running ? null : fromInputValue(end),

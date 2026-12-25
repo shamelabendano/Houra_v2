@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { seedSessions } from "../lib/seed";
-import { load, save } from "../lib/storage";
+import { load, save, watch } from "../lib/storage";
 import type { Session } from "../types";
 
 export type SessionInput = Pick<Session, "title" | "tagId" | "startedAt" | "endedAt">;
@@ -93,3 +93,5 @@ export const useSessionStore = create<SessionState>((set, get) => ({
     set({ sessions: persist(sessions) });
   },
 }));
+
+watch<Session[]>("sessions", (sessions) => useSessionStore.setState({ sessions: normalize(sessions) }));

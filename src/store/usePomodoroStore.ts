@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { isPhaseDue, phaseEndsAt, type PomodoroRun } from "../lib/pomodoro";
-import { load, save } from "../lib/storage";
+import { load, save, watch } from "../lib/storage";
 import { useSessionStore } from "./useSessionStore";
 import { useTagStore } from "./useTagStore";
 
@@ -98,3 +98,7 @@ export const usePomodoroStore = create<PomodoroState>((set, get) => {
     },
   };
 });
+
+watch<Partial<typeof defaults>>("pomodoro", (saved) =>
+  usePomodoroStore.setState({ config: { ...defaults.config, ...saved.config }, run: saved.run ?? null }),
+);

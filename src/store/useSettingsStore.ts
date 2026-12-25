@@ -1,6 +1,6 @@
 ﻿import { create } from "zustand";
 import { seedDashboard } from "../lib/seed";
-import { load, save } from "../lib/storage";
+import { load, save, watch } from "../lib/storage";
 import type { DashboardWidget, Settings } from "../types";
 
 interface SettingsState {
@@ -39,3 +39,8 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     set({ dashboard });
   },
 }));
+
+watch<Partial<Settings>>("settings", (settings) =>
+  useSettingsStore.setState({ settings: { ...defaultSettings, ...settings } }),
+);
+watch<DashboardWidget[]>("dashboard", (dashboard) => useSettingsStore.setState({ dashboard }));
